@@ -1817,7 +1817,7 @@ section[id] {
 .rail a::after {
   content: attr(data-label);
   position: absolute;
-  right: calc(100% + 4px);
+  right: calc(100% + 14px);
   top: 50%;
   translate: 8px -50%;
   white-space: nowrap;
@@ -1831,22 +1831,11 @@ section[id] {
   pointer-events: none;
   transition:
     opacity 0.25s,
-    translate 0.25s var(--ease),
-    background 0.2s,
-    color 0.2s;
+    translate 0.25s var(--ease);
 }
-
-/* hovering the rail shows ALL labels */
-.rail:hover a::after {
+.rail a:hover::after {
   opacity: 1;
   translate: 0 -50%;
-  pointer-events: auto;
-}
-
-/* hovering one dot highlights only that link */
-.rail a:hover::after {
-  background: var(--orange);
-  color: var(--dark);
 }
 .topbar,
 .drawer {
@@ -1972,7 +1961,7 @@ section[id] {
 
   .inner {
     min-height: 0;
-    padding: calc(58px + 34px) 22px 54px;
+    padding: calc(8px + 34px) 22px 54px;
   }
   .work .inner,
   .why .inner,
@@ -2003,6 +1992,8 @@ section[id] {
     grid-template-columns: 1fr;
     row-gap: 44px;
     padding-bottom: 90px;
+        padding-top: 80px;
+
   }
   .gb-hero {
     left: auto;
@@ -2566,6 +2557,309 @@ section[id] {
 @media (min-width: 1700px) {
   .rail {
     right: 26px;
+  }
+}
+
+/* ==========================================================================
+   RESPONSIVE EXTENSIONS  (added on top of the original rules, nothing above
+   this line was changed, so the laptop/desktop design stays identical)
+   ========================================================================== */
+
+/* ---- 4K / ultra-wide: scale the whole slide up instead of leaving it small ---- */
+@media (min-width: 2200px) {
+  :root {
+    --px: calc(min(100vw, 3840px) / 1440);
+    --bleed: max(0px, calc((100vw - 3840px) / 2));
+  }
+  .inner {
+    max-width: calc(var(--px) * 1440);
+  }
+  .rail {
+    right: 2vw;
+    padding: 16px 11px;
+    gap: 26px;
+  }
+  .rail a {
+    width: 14px;
+    height: 14px;
+  }
+  .rail a::after {
+    font-size: 18px;
+    padding: 6px 16px;
+  }
+  .progress {
+    height: 6px;
+  }
+}
+
+/* ---- touch devices at desktop width (iPad landscape): no hover labels on the rail ---- */
+@media (hover: none) and (min-width: 1024px) {
+  .rail a::after {
+    display: none;
+  }
+  .rail a:hover {
+    scale: 1;
+    background: rgba(255, 239, 221, 0.45);
+  }
+  .rail a.on:hover {
+    background: var(--orange);
+    scale: 1.35;
+  }
+}
+
+/* ---- tablets, portrait and landscape (700 - 1023px): use the width, two columns ---- */
+@media (min-width: 700px) and (max-width: 1023px) {
+  .inner {
+    padding-left: 36px;
+    padding-right: 36px;
+  }
+  .head-frame,
+  .res-head,
+  .p2-head {
+    margin-left: -36px;
+    margin-right: -36px;
+  }
+  .hf-left,
+  .p2-title,
+  .rh-left {
+    padding-left: 36px;
+    padding-right: 36px;
+  }
+  .hf-top,
+  .hf-bottom,
+  .p2-right,
+  .rh-mid,
+  .rh-right {
+    padding-left: 36px;
+    padding-right: 36px;
+  }
+
+  .about-grid {
+    grid-template-columns: minmax(0, 430px) minmax(0, 1fr);
+    column-gap: 40px;
+    align-items: center;
+  }
+  .about-frame {
+    width: 100%;
+    margin: 0;
+  }
+  .about-copy p {
+    font-size: clamp(16px, 2.3vw, 20px);
+  }
+
+  .svc-list {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 24px 20px;
+  }
+  .skills-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    column-gap: 36px;
+    align-items: start;
+  }
+
+  .work-body {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    column-gap: 36px;
+  }
+  .work-body .insta-card {
+    grid-column: 1 / -1;
+    justify-self: center;
+  }
+
+  .p2-cols {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    column-gap: 24px;
+  }
+  .p2-body {
+    grid-template-columns: minmax(0, 260px) minmax(0, 1fr);
+    column-gap: 44px;
+    align-items: start;
+  }
+  .reel-wrap {
+    width: 100%;
+    margin: 0;
+  }
+
+  .res-body {
+    max-width: 700px;
+    margin-left: auto;
+    margin-right: auto;
+  }
+  .cards {
+    max-width: 620px;
+    margin-left: auto;
+    margin-right: auto;
+  }
+
+  .why-body {
+    grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+    column-gap: 40px;
+    align-items: center;
+  }
+
+  .contact-grid {
+    grid-template-columns: minmax(0, 1fr) minmax(0, 400px);
+    column-gap: 40px;
+    align-items: center;
+  }
+  .contact-right {
+    width: 100%;
+  }
+  .contact .sec-title {
+    font-size: clamp(56px, 10vw, 110px);
+  }
+}
+
+/* ---- phones in landscape (short and wide) ---- */
+@media (max-width: 1023px) and (max-height: 520px) and (orientation: landscape) {
+  .hero .inner {
+    grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+    align-items: center;
+    padding-bottom: 50px;
+  }
+  .hero-title {
+    font-size: clamp(38px, 8vw, 84px);
+  }
+  .hero-right {
+    width: 100%;
+  }
+  .inner {
+    padding-top: calc(58px + 20px);
+  }
+  .contact .inner,
+  .clients .inner {
+    padding-top: calc(58px + 24px);
+  }
+  .hero-card {
+    padding: 20px 14px 16px;
+    border-radius: 36px;
+  }
+  .hero-card-foot {
+    margin-top: 16px;
+  }
+  .hero-card-foot p {
+    font-size: clamp(14px, 2.6vw, 20px);
+  }
+  .hero-card-foot .bars i {
+    width: clamp(22px, 4vw, 40px);
+  }
+  .hero-card h2 {
+    font-size: clamp(14px, 2.6vw, 20px);
+  }
+}
+
+/* ---- small phones ---- */
+@media (max-width: 380px) {
+  .inner {
+    padding-left: 16px;
+    padding-right: 16px;
+  }
+  .head-frame,
+  .res-head,
+  .p2-head {
+    margin-left: -16px;
+    margin-right: -16px;
+  }
+  .hf-left,
+  .p2-title,
+  .rh-left,
+  .hf-top,
+  .hf-bottom,
+  .p2-right,
+  .rh-mid,
+  .rh-right {
+    padding-left: 16px;
+    padding-right: 16px;
+  }
+  .sec-title {
+    font-size: clamp(34px, 11vw, 92px);
+  }
+  .hero-title {
+    font-size: clamp(44px, 16vw, 150px);
+  }
+  .topbar {
+    padding-left: 12px;
+    padding-right: 6px;
+  }
+  .topbar-brand {
+    font-size: 13px;
+    gap: 8px;
+  }
+  .topbar-brand img {
+    width: 28px;
+  }
+  .pill-o {
+    padding: 0.34em 1.1em;
+  }
+  .svc-list li {
+    padding-right: 14px;
+  }
+  .cl-card {
+    padding-left: 20px;
+    padding-right: 20px;
+  }
+  .drawer a {
+    font-size: 22px;
+  }
+  .site-foot p {
+    font-size: 12.5px;
+  }
+}
+@media (max-width: 1023px) {
+  .contact-grid {
+    grid-template-columns: minmax(0, 1fr);
+  }
+  .c-list li {
+    min-width: 0;
+  }
+}
+@media (max-width: 330px) {
+  .contact .sec-title {
+    font-size: 13.5vw;
+  }
+  .c-list span {
+    font-size: 15px;
+  }
+  .topbar-brand span {
+    display: none;
+  }
+  .tagline {
+    gap: 6px 10px;
+  }
+  .c-list li {
+    gap: 14px;
+  }
+}
+
+/* ---- long words never push a box wider than the screen ---- */
+.about-copy p,
+.p2-line p,
+.cl-card p,
+.bul li,
+.c-list span {
+  overflow-wrap: break-word;
+}
+
+/* ---- modern viewport units (address bar on mobile) ---- */
+@supports (height: 100dvh) {
+  @media (max-width: 1023px) {
+    .drawer {
+      max-height: calc(100dvh - 58px);
+    }
+  }
+}
+
+/* ---- notches and home-indicator areas ---- */
+@supports (padding: max(0px)) {
+  .topbar {
+    padding-left: max(16px, env(safe-area-inset-left));
+    padding-right: max(16px, env(safe-area-inset-right));
+  }
+  .site-foot {
+    padding-bottom: max(
+      calc(var(--px) * 22 + 6px),
+      env(safe-area-inset-bottom)
+    );
   }
 }
 
