@@ -1817,11 +1817,11 @@ section[id] {
 .rail a::after {
   content: attr(data-label);
   position: absolute;
-  right: calc(100% + 14px);
+  right: calc(100% + 4px);
   top: 50%;
   translate: 8px -50%;
   white-space: nowrap;
-  padding: 5px 12px;
+  padding: 6px 12px;
   border-radius: 99px;
   background: var(--cream);
   color: var(--ink);
@@ -1831,11 +1831,22 @@ section[id] {
   pointer-events: none;
   transition:
     opacity 0.25s,
-    translate 0.25s var(--ease);
+    translate 0.25s var(--ease),
+    background 0.2s,
+    color 0.2s;
 }
-.rail a:hover::after {
+
+/* hovering the rail shows ALL labels */
+.rail:hover a::after {
   opacity: 1;
   translate: 0 -50%;
+  pointer-events: auto;
+}
+
+/* hovering one dot highlights only that link */
+.rail a:hover::after {
+  background: var(--orange);
+  color: var(--dark);
 }
 .topbar,
 .drawer {
@@ -1992,8 +2003,7 @@ section[id] {
     grid-template-columns: 1fr;
     row-gap: 44px;
     padding-bottom: 90px;
-        padding-top: 80px;
-
+    padding-top: 80px;
   }
   .gb-hero {
     left: auto;
